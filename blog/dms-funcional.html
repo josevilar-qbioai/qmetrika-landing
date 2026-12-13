@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nota de lab: ¿EnergyFingerprint predice la función real? — QMetrika Labs Blog</title>
+<meta name="description" content="Probamos nuestro predictor de variantes contra función medida en laboratorio (Deep Mutational Scanning) en BRCA1, TP53 y PTEN. Resultado y un negativo honesto, en cinco minutos.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../qmetrika.css">
+<link rel="stylesheet" href="../blog.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<div class="wrap">
+  <header class="nav nav--site">
+    <span class="nav-brand"><svg width="26" height="26" viewBox="6 6 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><circle cx="28" cy="28" r="18" stroke="#E9E7E0" stroke-width="4.5"/><circle cx="41" cy="41" r="9.6" fill="#1B1B18"/><circle cx="41" cy="41" r="7.4" fill="#E9E7E0"/><circle cx="41" cy="41" r="5.4" fill="#A6542E"/></svg>QMetrika Labs</span>
+    <a href="../index.html">home</a>
+    <a href="./index.html">blog</a>
+    <a href="../index.html#contacto">contacto</a>
+    <a class="lang" href="dms-funcional-en.html">es/en</a>
+  </header>
+
+  <div class="article">
+    <a class="lang" href="./index.html">← blog</a>
+
+    <div class="article-head">
+      <div class="kicker kicker--accent">Diciembre 2026 · nota de lab</div>
+      <h1 class="article-title">¿EnergyFingerprint predice la <em>función real</em>?</h1>
+      <p class="article-lede">Hasta ahora lo habíamos comparado con etiquetas clínicas. Esta vez lo pusimos contra algo más duro: la función de cada variante medida directamente en el laboratorio. Spoiler: funciona donde los datos acompañan, y donde no, el culpable son los datos, no el modelo.</p>
+      <div class="meta-row">
+        <span class="tag tag-accent mono">bio-ia</span>
+        <span class="tag tag-accent mono">evidencia-clínica</span>
+        <span class="tag tag-accent mono">DMS</span>
+      </div>
+    </div>
+
+    <hr class="hr" style="margin:40px 0;">
+
+    <article class="prose">
+      <p>Una etiqueta "patogénica" de ClinVar es, al final, un juicio humano. El <strong>Deep Mutational Scanning</strong> es otra cosa: construyes miles de variantes de una proteína y mides, una a una, cuánto afectan a su función. Una regla física, independiente. Si nuestra puntuación ordena las variantes igual que ese ensayo, es que el modelo capta biología de verdad, no memoria de etiquetas.</p>
+
+      <p>Lo cruzamos en tres genes (BRCA1, TP53, PTEN), con datos públicos de ProteinGym. Esto es lo que salió:</p>
+
+      <div class="statcards-2">
+        <div class="statcard statcard--accent"><div class="v t-accent">+0.65</div><div class="l l-accent">señal evolutiva vs función · BRCA1</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">0.919</div><div class="l l-muted">modelo completo · BRCA1 (AUC)</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">3 de 3</div><div class="l l-muted">genes con correlación significativa</div></div>
+      </div>
+
+      <p>La señal evolutiva de EnergyFingerprint correlaciona con la función medida en los <strong>tres genes</strong> (ρ de +0.41 a +0.65, con valores-p de risa). Y el modelo completo acierta de lleno en BRCA1: AUC <strong>0.92</strong> distinguiendo variantes dañinas de inocuas según el ensayo. Dicho simple: la puntuación sigue a la biología, no solo a la etiqueta.</p>
+
+      <h2>El pero (y por qué nos gusta contarlo)</h2>
+
+      <p>En PTEN el modelo completo se quedó plano. Primera sospecha: el ensayo medía el mecanismo equivocado. Añadimos un segundo ensayo de PTEN para comprobarlo… y no: fallaba igual con los dos. La causa real era más tonta y más instructiva: el set de PTEN tiene <strong>107 variantes dañinas y solo 7 inocuas</strong>. Con ese desbalance el modelo aprende un atajo ("casi todo es malo") que acierta las etiquetas pero no sabe ordenar por gravedad.</p>
+
+      <p>Moraleja: un buen número de validación puede esconder un modelo que no calibra. La prueba funcional lo destapa. Y la solución no es tocar la arquitectura — es conseguir más datos equilibrados.</p>
+
+      <p class="mono" style="opacity:.75;font-size:.92em;">— Tercera pieza de nuestro trabajo de evidencia clínica, junto al <a href="./benchmark-predictors.html">benchmark vs CADD/REVEL/AlphaMissense</a>. Lo próximo: repetirlo en un gen bien balanceado (TP53) para un segundo punto fuerte.</p>
+    </article>
+
+    <div class="cta">
+      <div>
+        <h3>Más a fondo</h3>
+        <p>Datos de ProteinGym (CC-BY-4.0). El método está cubierto por la patente P202630522.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn--mono" href="https://doi.org/10.5281/zenodo.19831154" target="_blank">Preprint · DOI 10.5281/zenodo.19831154</a>
+        <a class="btn btn-secondary btn--mono" href="https://github.com/josevilar-qbioai/energyfingerprint" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer article-footer">
+    <a href="./index.html">← volver al blog</a>
+    <a href="../index.html">qmetrika_labs</a>
+    <span class="push">2026</span>
+  </footer>
+</div>
+</body>
+</html>
