@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nota de lab: el segundo gen balanceado — QMetrika Labs Blog</title>
+<meta name="description" content="Repetimos la prueba funcional (Deep Mutational Scanning) en un segundo gen bien balanceado, TP53. AUC 0.94 contra la función medida en laboratorio. BRCA1 no era casualidad.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../qmetrika.css">
+<link rel="stylesheet" href="../blog.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<div class="wrap">
+  <header class="nav nav--site">
+    <span class="nav-brand"><svg width="26" height="26" viewBox="6 6 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><circle cx="28" cy="28" r="18" stroke="#E9E7E0" stroke-width="4.5"/><circle cx="41" cy="41" r="9.6" fill="#1B1B18"/><circle cx="41" cy="41" r="7.4" fill="#E9E7E0"/><circle cx="41" cy="41" r="5.4" fill="#A6542E"/></svg>QMetrika Labs</span>
+    <a href="../index.html">home</a>
+    <a href="./index.html">blog</a>
+    <a href="../index.html#contacto">contacto</a>
+    <a class="lang" href="dms-tp53-en.html">es/en</a>
+  </header>
+
+  <div class="article">
+    <a class="lang" href="./index.html">← blog</a>
+
+    <div class="article-head">
+      <div class="kicker kicker--accent">Enero 2027 · nota de lab</div>
+      <h1 class="article-title">El segundo gen balanceado</h1>
+      <p class="article-lede">En diciembre prometimos repetir la prueba funcional en un gen bien balanceado, para tener un segundo punto fuerte. Ya está: TP53. Y el resultado es incluso mejor que el primero.</p>
+      <div class="meta-row">
+        <span class="tag tag-accent mono">bio-ia</span>
+        <span class="tag tag-accent mono">evidencia-clínica</span>
+        <span class="tag tag-accent mono">DMS</span>
+      </div>
+    </div>
+
+    <hr class="hr" style="margin:40px 0;">
+
+    <article class="prose">
+      <p>Recordatorio rápido: el <strong>Deep Mutational Scanning</strong> mide en el laboratorio, una a una, cuánto afecta cada variante a la función de la proteína. Una regla física, independiente de cualquier etiqueta clínica. Si nuestra puntuación ordena las variantes igual que ese ensayo, es que capta biología de verdad.</p>
+
+      <p>En diciembre lo clavamos en BRCA1 (AUC 0.91) pero nos faltaba un segundo gen balanceado para descartar la casualidad. Lo corrimos en <strong>TP53</strong>, con el ensayo de Giacomelli y datos públicos de ProteinGym:</p>
+
+      <div class="statcards-2">
+        <div class="statcard statcard--accent"><div class="v t-accent">0.94</div><div class="l l-accent">modelo completo · TP53 (AUC)</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">+0.64</div><div class="l l-muted">señal evolutiva vs función · TP53</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">2 de 2</div><div class="l l-muted">genes balanceados que validan</div></div>
+      </div>
+
+      <p>El modelo completo distingue variantes dañinas de inocuas —según el ensayo funcional— con AUC <strong>0.94</strong> en TP53, por encima incluso del 0.91 de BRCA1. Dos genes bien balanceados, dos aciertos. <strong>BRCA1 no era casualidad:</strong> cuando los datos de entrenamiento están equilibrados, la puntuación sigue a la función medida, no a la etiqueta de la que aprendió.</p>
+
+      <h2>Y el pero de diciembre, resuelto</h2>
+
+      <p>El mes pasado PTEN se nos quedó plano y lo achacamos al desbalance de su set: 107 variantes dañinas y solo 7 inocuas. No era una excusa cómoda — era el diagnóstico correcto. TP53, con su set equilibrado (40 dañinas / 106 inocuas), funciona de lleno; PTEN, con 7 inocuas, no puede aprender a ordenar por gravedad. Mismo método, resultado opuesto, y la única variable que cambia es el balance de los datos.</p>
+
+      <p>Dicho de otro modo: la debilidad de PTEN nunca fue del modelo. Era de los datos. Y ahora tenemos dos genes que lo demuestran.</p>
+
+      <p class="mono" style="opacity:.75;font-size:.92em;">— Continúa la <a href="./dms-funcional.html">nota de diciembre</a> sobre evidencia clínica, junto al <a href="./benchmark-predictors.html">benchmark vs CADD/REVEL/AlphaMissense</a>.</p>
+    </article>
+
+    <div class="cta">
+      <div>
+        <h3>Más a fondo</h3>
+        <p>Datos de ProteinGym (CC-BY-4.0). El método está cubierto por la patente P202630522.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn--mono" href="https://doi.org/10.5281/zenodo.19831154" target="_blank">Preprint · DOI 10.5281/zenodo.19831154</a>
+        <a class="btn btn-secondary btn--mono" href="https://github.com/josevilar-qbioai/energyfingerprint" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer article-footer">
+    <a href="./index.html">← volver al blog</a>
+    <a href="../index.html">qmetrika_labs</a>
+    <span class="push">2027</span>
+  </footer>
+</div>
+</body>
+</html>

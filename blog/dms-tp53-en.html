@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab note: the second balanced gene — QMetrika Labs Blog</title>
+<meta name="description" content="We repeated the functional test (Deep Mutational Scanning) on a second well-balanced gene, TP53. AUC 0.94 against lab-measured function. BRCA1 wasn't a fluke.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../qmetrika.css">
+<link rel="stylesheet" href="../blog.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<div class="wrap">
+  <header class="nav nav--site">
+    <span class="nav-brand"><svg width="26" height="26" viewBox="6 6 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><circle cx="28" cy="28" r="18" stroke="#E9E7E0" stroke-width="4.5"/><circle cx="41" cy="41" r="9.6" fill="#1B1B18"/><circle cx="41" cy="41" r="7.4" fill="#E9E7E0"/><circle cx="41" cy="41" r="5.4" fill="#A6542E"/></svg>QMetrika Labs</span>
+    <a href="../en.html">home</a>
+    <a href="./en.html">blog</a>
+    <a href="../en.html#contact">contact</a>
+    <a class="lang" href="dms-tp53.html">en/es</a>
+  </header>
+
+  <div class="article">
+    <a class="lang" href="./en.html">← blog</a>
+
+    <div class="article-head">
+      <div class="kicker kicker--accent">January 2027 · lab note</div>
+      <h1 class="article-title">The second balanced gene</h1>
+      <p class="article-lede">In December we promised to repeat the functional test on a well-balanced gene, for a second strong point. Done: TP53. And the result is even better than the first.</p>
+      <div class="meta-row">
+        <span class="tag tag-accent mono">bio-ai</span>
+        <span class="tag tag-accent mono">clinical-evidence</span>
+        <span class="tag tag-accent mono">DMS</span>
+      </div>
+    </div>
+
+    <hr class="hr" style="margin:40px 0;">
+
+    <article class="prose">
+      <p>Quick reminder: <strong>Deep Mutational Scanning</strong> measures in the lab, one by one, how much each variant hurts the protein's function. A physical ruler, independent of any clinical label. If our score orders variants the same way that assay does, it's catching real biology.</p>
+
+      <p>In December we nailed BRCA1 (AUC 0.91) but we were missing a second balanced gene to rule out luck. We ran it on <strong>TP53</strong>, with the Giacomelli assay and public ProteinGym data:</p>
+
+      <div class="statcards-2">
+        <div class="statcard statcard--accent"><div class="v t-accent">0.94</div><div class="l l-accent">full model · TP53 (AUC)</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">+0.64</div><div class="l l-muted">evolutionary signal vs function · TP53</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">2 of 2</div><div class="l l-muted">balanced genes that validate</div></div>
+      </div>
+
+      <p>The full model tells damaging from harmless variants —by the functional assay— with AUC <strong>0.94</strong> on TP53, even above BRCA1's 0.91. Two well-balanced genes, two hits. <strong>BRCA1 wasn't a fluke:</strong> when the training data is balanced, the score follows measured function, not the label it learned from.</p>
+
+      <h2>And December's catch, resolved</h2>
+
+      <p>Last month PTEN went flat and we blamed its imbalanced set: 107 damaging variants and just 7 harmless ones. That wasn't a convenient excuse — it was the right diagnosis. TP53, with its balanced set (40 damaging / 106 harmless), works fully; PTEN, with 7 harmless, can't learn to rank by severity. Same method, opposite result, and the only variable that changes is data balance.</p>
+
+      <p>Put another way: PTEN's weakness was never the model's. It was the data's. And now we have two genes that prove it.</p>
+
+      <p class="mono" style="opacity:.75;font-size:.92em;">— Continues <a href="./dms-funcional-en.html">December's note</a> on clinical evidence, alongside the <a href="./benchmark-predictors-en.html">benchmark vs CADD/REVEL/AlphaMissense</a>.</p>
+    </article>
+
+    <div class="cta">
+      <div>
+        <h3>Deeper</h3>
+        <p>ProteinGym data (CC-BY-4.0). The method is covered by patent P202630522.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn--mono" href="https://doi.org/10.5281/zenodo.19831154" target="_blank">Preprint · DOI 10.5281/zenodo.19831154</a>
+        <a class="btn btn-secondary btn--mono" href="https://github.com/josevilar-qbioai/energyfingerprint" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer article-footer">
+    <a href="./en.html">← back to blog</a>
+    <a href="../en.html">qmetrika_labs</a>
+    <span class="push">2027</span>
+  </footer>
+</div>
+</body>
+</html>
