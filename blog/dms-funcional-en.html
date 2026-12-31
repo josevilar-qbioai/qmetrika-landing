@@ -28,7 +28,7 @@
     <div class="article-head">
       <div class="kicker kicker--accent">December 2026 · lab note</div>
       <h1 class="article-title">Does EnergyFingerprint predict <em>real function</em>?</h1>
-      <p class="article-lede">So far we'd compared it against clinical labels. This time we put it against something harder: each variant's function measured directly in the lab. Spoiler: it works where the data cooperates, and where it doesn't, the data is to blame — not the model.</p>
+      <p class="article-lede">So far I had compared it against clinical labels. This time I put it against something harder: each variant's function measured directly in the lab. Spoiler: it works where the data cooperates, and where it doesn't, the data is to blame — not the model.</p>
       <div class="meta-row">
         <span class="tag tag-accent mono">bio-ai</span>
         <span class="tag tag-accent mono">clinical-evidence</span>
@@ -39,9 +39,9 @@
     <hr class="hr" style="margin:40px 0;">
 
     <article class="prose">
-      <p>A ClinVar "pathogenic" label is, in the end, a human judgment. <strong>Deep Mutational Scanning</strong> is something else: you build thousands of variants of a protein and measure, one by one, how much each hurts its function. A physical, independent ruler. If our score orders variants the same way that assay does, the model is catching real biology — not label memory.</p>
+      <p>A ClinVar "pathogenic" label is, in the end, a human judgment. <strong>Deep Mutational Scanning</strong> is something else: you build thousands of variants of a protein and measure, one by one, how much each hurts its function. A physical, independent ruler. If my score orders variants the same way that assay does, the model is catching real biology — not label memory.</p>
 
-      <p>We ran the cross on three genes (BRCA1, TP53, PTEN), with public ProteinGym data. Here's what came out:</p>
+      <p>I ran the cross on three genes (BRCA1, TP53, PTEN), with public ProteinGym data. Here's what came out:</p>
 
       <div class="statcards-2">
         <div class="statcard statcard--accent"><div class="v t-accent">+0.65</div><div class="l l-accent">evolutionary signal vs function · BRCA1</div></div>
@@ -51,13 +51,13 @@
 
       <p>EnergyFingerprint's evolutionary signal correlates with measured function in all <strong>three genes</strong> (ρ from +0.60 to +0.65, with laughably small p-values). And the full model nails BRCA1: AUC <strong>0.91</strong> telling damaging from harmless variants by the assay. Put simply: the score follows biology, not just the label.</p>
 
-      <h2>The catch (and why we like telling it)</h2>
+      <h2>The catch (and why I like telling it)</h2>
 
-      <p>On PTEN the full model went flat. First suspicion: the assay measured the wrong mechanism. We added a second PTEN assay to check… nope, it failed with both. The real cause was dumber and more instructive: the PTEN set has <strong>107 damaging variants and just 7 harmless ones</strong>. With that imbalance the model learns a shortcut ("almost everything's bad") that nails the labels but can't rank by severity.</p>
+      <p>On PTEN the full model went flat. First suspicion: the assay measured the wrong mechanism. I added a second PTEN assay to check… nope, it failed with both. The real cause was dumber and more instructive: the PTEN set has <strong>107 damaging variants and just 7 harmless ones</strong>. With that imbalance the model learns a shortcut ("almost everything's bad") that nails the labels but can't rank by severity.</p>
 
       <p>Takeaway: a nice validation number can hide a model that doesn't calibrate. The functional test exposes it. And the fix isn't tweaking the architecture — it's getting more balanced data.</p>
 
-      <p class="mono" style="opacity:.75;font-size:.92em;">— Third piece of our clinical-evidence work, alongside the <a href="./benchmark-predictors-en.html">benchmark vs CADD/REVEL/AlphaMissense</a>. Next up: repeat it on a well-balanced gene (TP53) for a second strong point.</p>
+      <p class="mono" style="opacity:.75;font-size:.92em;">— Third piece of my clinical-evidence work, alongside the <a href="./benchmark-predictors-en.html">benchmark vs CADD/REVEL/AlphaMissense</a>. Next up: repeat it on a well-balanced gene (TP53) for a second strong point.</p>
     </article>
 
     <div class="cta">

@@ -46,9 +46,9 @@
   <section class="q-section">
     <div class="q-section-head"><div class="q-kick"><span class="sec">§ 01</span>aportación filosófica</div></div>
     <div class="prose">
-      <p>La visión clásica de la biología molecular es digital: una secuencia de letras codifica una proteína. Nuestro trabajo defiende algo más sutil —que el mensaje vive también en un <b>sustrato físico continuo</b>, la energía de apilamiento del ARN (Φ), acoplada al significado (S) en un mismo objeto: Λ = S ⊗ Φ.</p>
+      <p>La visión clásica de la biología molecular es digital: una secuencia de letras codifica una proteína. Mi trabajo defiende algo más sutil —que el mensaje vive también en un <b>sustrato físico continuo</b>, la energía de apilamiento del ARN (Φ), acoplada al significado (S) en un mismo objeto: Λ = S ⊗ Φ.</p>
       <p>El hallazgo de que las secuencias codificantes convergen a una <b>textura energética característica</b> añade una pieza con peso: esa capa física no es gratuita. La selección natural llega hasta la textura energética, no se detiene en los aminoácidos. La vida esculpe el sustrato físico del mensaje, no solo su sentido.</p>
-      <div class="claim">Hay un segundo hilo, epistemológico, que para nosotros es el más valioso: <b>el conocimiento es lo que sobrevive a los controles, no lo que confirma las esperanzas.</b> Varias de nuestras hipótesis más bonitas murieron o se retiraron bajo control riguroso. Esa disciplina —modelos interpretables, auditables y falsables— es filosofía de la ciencia aplicada a la biología y a la IA.</div>
+      <div class="claim">Hay un segundo hilo, epistemológico, que para mí es el más valioso: <b>el conocimiento es lo que sobrevive a los controles, no lo que confirma las esperanzas.</b> Varias de mis hipótesis más bonitas murieron o se retiraron bajo control riguroso. Esa disciplina —modelos interpretables, auditables y falsables— es filosofía de la ciencia aplicada a la biología y a la IA.</div>
       <p class="muted">En una época de cajas negras que aciertan sin explicar, sostener que un modelo deba poder justificarse a sí mismo es una posición con consecuencias.</p>
     </div>
   </section>
@@ -59,7 +59,7 @@
     <div class="prose">
       <p><b>Un observable físico interpretable.</b> El perfil de energía de apilamiento con signo (σ) discrimina la patogenicidad de variantes sinónimas y se reduce a <b>dos variables que igualan a una red neuronal dedicada</b>. No hace falta la caja negra: dos cantidades físicas bastan. Parsimonia.</p>
       <p><b>Un hecho nuevo sobre el genoma.</b> Las secuencias codificantes humanas ocupan una textura energética periódica característica —mayormente composición, con un residuo de arreglo de codones real, aunque modesto, confirmado a escala de genoma—. Un dato descriptivo nuevo sobre cómo está organizado el mensaje.</p>
-      <p><b>Un mapa honesto de límites.</b> Saber qué <i>no</i> puede la física es ciencia tanto como saber qué puede: nuestro eje termodinámico es ciego a la patogenicidad a nivel de proteína —ahí mandan los modelos de lenguaje— y al splicing —ahí manda SpliceAI—, pero lleva una señal ortogonal real en el régimen silencioso.</p>
+      <p><b>Un mapa honesto de límites.</b> Saber qué <i>no</i> puede la física es ciencia tanto como saber qué puede: el eje termodinámico es ciego a la patogenicidad a nivel de proteína —ahí mandan los modelos de lenguaje— y al splicing —ahí manda SpliceAI—, pero lleva una señal ortogonal real en el régimen silencioso.</p>
       <p class="muted">Y un estándar de método reutilizable: controles de composición y longitud, estratificación por calidad de anotación, validación agrupada por gen, tests pareados, regresión anidada. El rigor como plantilla, no como adorno.</p>
     </div>
   </section>
@@ -70,7 +70,7 @@
     <div class="prose">
       <p>Λ = S ⊗ Φ no es solo una notación. Describe una <b>arquitectura neurosimbólica cuya frontera —lo que hay que aprender frente a lo que se puede derivar— coincide con una frontera de la propia molécula</b>. S es el código que la evolución memorizó a lo largo de mil millones de años: para leerlo hace falta memoria de millones de ejemplos, es decir, una red neuronal. Φ es el campo de energía que la termodinámica deriva de una fórmula: para leerlo hace falta una ley, y cabe en un programa pequeño.</p>
       <p>Y se comprueba, que es lo que lo hace interesante: una sola política interpretable, puesta sobre variantes de los dos tipos, <b>se enruta sola</b> — en missense se apoya casi por completo en el eje neural y deja la física a un lado; en sinónimas, donde el modelo de proteína es ciego, el peso lo lleva Φ. Cada mitad brilla donde la física predice que debe brillar.</p>
-      <div class="claim">Un apunte de trabajo interno, todavía sin publicar: un agente que compone reglas sobre primitivas físicas, puntuado con validación agrupada por gen, <b>vuelve a dar con σ + el sesgo G&gt;A sin que nadie le diga la respuesta</b> — el mismo par de números que a nosotros nos costó meses encontrar a mano. Y el argmax crudo se dejaba engañar por el ruido: hizo falta desempatar por parsimonia. La valla no es cosmética; es lo que separa descubrir física de perseguir ruido.</div>
+      <div class="claim">Un apunte de trabajo interno, todavía sin publicar: un agente que compone reglas sobre primitivas físicas, puntuado con validación agrupada por gen, <b>vuelve a dar con σ + el sesgo G&gt;A sin que nadie le diga la respuesta</b> — el mismo par de números que a mí me costó meses encontrar a mano. Y el argmax crudo se dejaba engañar por el ruido: hizo falta desempatar por parsimonia. La valla no es cosmética; es lo que separa descubrir física de perseguir ruido.</div>
       <p class="muted">Esto no promete una AUC mayor —el lado simbólico ya satura en dos variables—. Promete otra cosa: que la decisión quepa en unos pocos pesos que una persona pueda leer.</p>
     </div>
   </section>
@@ -80,7 +80,7 @@
     <div class="q-section-head"><div class="q-kick"><span class="sec">§ 04</span>aportación tecnológica</div></div>
     <div class="prose">
       <p><b>Herramientas abiertas e interpretables.</b> Predicción física que corre en cualquier máquina, sin GPU ni caja negra: <code>pip install ef-synonymous</code>, <code>pip install energorna</code>, más herramientas web glass-box. La punta de lanza pública.</p>
-      <p><b>Diseño de ARN terapéutico.</b> Nuestro optimizador trabaja sobre el eje de apilamiento que otros métodos no usan, y su ventaja medida está en el CpG: un orden de magnitud menos que las vacunas actuales, a coste de estabilidad casi nulo. En estabilidad global de plegado no gana a LinearDesign; es un frente de Pareto distinto, no un reemplazo.</p>
+      <p><b>Diseño de ARN terapéutico.</b> El optimizador trabaja sobre el eje de apilamiento que otros métodos no usan, y su ventaja medida está en el CpG: un orden de magnitud menos que las vacunas actuales, a coste de estabilidad casi nulo. En estabilidad global de plegado no gana a LinearDesign; es un frente de Pareto distinto, no un reemplazo.</p>
       <p><b>Un diseñador con control de calidad.</b> Un guardarraíl sobre la secuencia diseñada (splicing + energía) la convertiría de «maximizar estabilidad» a «maximizar sin introducir sitios de corte ni motivos de daño». Está en diseño, no construido.</p>
       <div class="claim"><b>Ventaja de confianza.</b> Un modelo de dos variables auditable es mucho más fácil de validar y explicar ante un regulador que una caja negra. Física de cristal frente al monocultivo de los modelos de lenguaje: interpretable, independiente y honesta con sus límites.</div>
     </div>
@@ -88,15 +88,15 @@
 
   <!-- negativos -->
   <section class="q-section">
-    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 05</span>las ideas bonitas que matamos</div><span class="meta">la parte que no suele publicarse</span></div>
+    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 05</span>las ideas bonitas que maté</div><span class="meta">la parte que no suele publicarse</span></div>
     <div class="prose">
-      <p class="muted">Un programa de investigación se mide por cuántas de sus propias ideas ha matado con datos. Estas son las nuestras, y cada una ahorró perseguir un fantasma.</p>
-      <p><b>La estructura secundaria no lleva señal de patogenicidad.</b> Probamos a fondo la probabilidad de emparejamiento de bases. Nula, en missense y en sinónimas. Lo que importa es el <i>apilamiento</i>, no el <i>emparejamiento</i>: dos dimensiones distintas, y solo una funciona.</p>
+      <p class="muted">Un programa de investigación se mide por cuántas de sus propias ideas ha matado con datos. Estas son las mías, y cada una me ahorró perseguir un fantasma.</p>
+      <p><b>La estructura secundaria no lleva señal de patogenicidad.</b> Probé a fondo la probabilidad de emparejamiento de bases. Nula, en missense y en sinónimas. Lo que importa es el <i>apilamiento</i>, no el <i>emparejamiento</i>: dos dimensiones distintas, y solo una funciona.</p>
       <p><b>El grafo sofisticado no supera a la CNN.</b> Y cuando la señal se reduce a dos números, tampoco se justifica. Lo complejo no ganó a lo simple.</p>
       <p><b>El «hueco» no-proteína se cayó con los controles.</b> La hipótesis era que la termodinámica aportaría donde el modelo de proteína es ciego. Pero una vez controlada la distancia al sitio de corte y agrupando la validación por gen, el eje termodinámico no añade prácticamente nada en ese régimen: la patogenicidad la explicaba la posición, no la física.</p>
       <p><b>No hay periodicidad áurea.</b> Los lags de Fibonacci del perfil de energía se comportan como cualquier otro lag frente a un nulo de barajado sinónimo. De paso salió algo útil: el orden de los codones apenas reestructura la autocorrelación del perfil —la domina la composición—, coherente con que la señal sea local.</p>
       <p><b>El espectro de mutaciones era sesgo de recolección, no mecanismo</b>, y σ no es un rasgo conservado por selección entre especies: la señal aparente era el sesgo químico de ese mismo espectro.</p>
-      <p class="muted">El patrón que emerge de todos estos «no» es, en sí mismo, un resultado: la señal es local y es de apilamiento. Cada vez que probamos algo más sofisticado, la naturaleza nos devolvió a lo local y lo simple.</p>
+      <p class="muted">El patrón que emerge de todos estos «no» es, en sí mismo, un resultado: la señal es local y es de apilamiento. Cada vez que probé algo más sofisticado, la naturaleza me devolvió a lo local y lo simple.</p>
     </div>
   </section>
 
@@ -104,7 +104,7 @@
   <section class="q-section">
     <div class="limit">
       <div class="q-kick">// el límite, sin maquillaje</div>
-      <p class="desc" style="max-width:70ch">Muchos efectos son modestos. El núcleo con patente es la optimización de ARN; el resto es ciencia abierta. Φ es hoy el apilamiento <i>de equilibrio</i>: una foto, no una película, y la célula no está en equilibrio. Y buena parte de este trabajo es ciencia básica que <i>conecta</i> con el producto más que venderlo directamente. Pero es esa base la que da credibilidad y relato a todo lo demás —y es rara: pocos proyectos reúnen física, IA interpretable y disciplina de honestidad en el mismo lugar.</p>
+      <p class="desc" style="max-width:70ch">Muchos efectos son modestos. La línea principal es la optimización de ARN, cuyo código no es público; el resto es ciencia abierta. Φ es hoy el apilamiento <i>de equilibrio</i>: una foto, no una película, y la célula no está en equilibrio. Y buena parte de este trabajo es ciencia básica que <i>conecta</i> con el producto más que venderlo directamente. Pero es esa base la que da credibilidad a todo lo demás. Conviene decir de qué tamaño es esto: QMetrika Labs no es un grupo ni una empresa, es el proyecto de investigación de una sola persona, y todo lo que hay aquí está hecho y comprobado por mí.</p>
     </div>
   </section>
 

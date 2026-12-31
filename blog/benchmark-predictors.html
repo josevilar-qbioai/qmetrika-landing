@@ -41,13 +41,13 @@
     <article class="prose">
       <h2>La pregunta que faltaba</h2>
 
-      <p>Cuando presentamos EnergyFingerprint en junio, la pregunta obvia era: <strong>¿cómo se compara con los predictores establecidos?</strong> CADD, REVEL y AlphaMissense son el estándar de la industria — entrenados en cientos de miles de variantes, decenas de miles de genes, con anotaciones funcionales masivas. EnergyFingerprint es un modelo por gen de ~228K parámetros que usa solo dos señales: la física del mRNA y la evolución de la proteína.</p>
+      <p>Cuando presenté EnergyFingerprint en junio, la pregunta obvia era: <strong>¿cómo se compara con los predictores establecidos?</strong> CADD, REVEL y AlphaMissense son el estándar de la industria — entrenados en cientos de miles de variantes, decenas de miles de genes, con anotaciones funcionales masivas. EnergyFingerprint es un modelo por gen de ~228K parámetros que usa solo dos señales: la física del mRNA y la evolución de la proteína.</p>
 
-      <p>Ahora tenemos la respuesta cuantitativa.</p>
+      <p>Ahora hay respuesta cuantitativa.</p>
 
       <h2>Metodología: comparación justa</h2>
 
-      <p>La comparativa usa el subconjunto <strong>"Likely"</strong> de ClinVar (Likely pathogenic vs Likely benign) — variantes con clasificación clínica consistente. Para cada variante, obtuvimos las puntuaciones de CADD, REVEL y AlphaMissense vía dbNSFP (myvariant.info, GRCh38). Cobertura: CADD 99.9%, REVEL 99.1%, AlphaMissense 98.6%.</p>
+      <p>La comparativa usa el subconjunto <strong>"Likely"</strong> de ClinVar (Likely pathogenic vs Likely benign) — variantes con clasificación clínica consistente. Para cada variante, obtuve las puntuaciones de CADD, REVEL y AlphaMissense vía dbNSFP (myvariant.info, GRCh38). Cobertura: CADD 99.9%, REVEL 99.1%, AlphaMissense 98.6%.</p>
 
       <p>Todas las comparaciones usan el subconjunto de <strong>caso completo</strong> — solo variantes donde los cuatro predictores tienen puntuación. Así cada comparación es pareada sobre las mismas variantes. El test estadístico es <strong>DeLong</strong> para curvas ROC correlacionadas, y la inferencia combinada usa <strong>meta-análisis de varianza inversa</strong> estratificado por gen — no la concatenación ingenua de puntuaciones que produciría una paradoja de Simpson.</p>
 
@@ -86,7 +86,7 @@
 
       <blockquote style="border-left:3px solid var(--color-accent);padding:6px 0 6px 24px;margin:32px 0;font-size:21px;line-height:1.4;font-family:var(--font-heading);color:var(--color-text);">En SCN1A, la <strong style="color:var(--color-accent);">física del mRNA</strong> captura algo que las anotaciones genómicas no ven. Los canales iónicos de membrana tienen una gramática termodinámica propia: barreras de ΔG que pausan al ribosoma para el plegamiento cotraduccional acoplado a la maquinaria de inserción en membrana.</blockquote>
 
-      <p>Esto no es un accidente estadístico. Es coherente con el <strong>gradiente de transferibilidad</strong> que describimos en junio: las proteínas de membrana transmembrana tienen perfiles ΔG altamente informativos, con restricciones termodinámicas que los predictores a nivel de proteína no modelan.</p>
+      <p>Esto no es un accidente estadístico. Es coherente con el <strong>gradiente de transferibilidad</strong> que describí en junio: las proteínas de membrana transmembrana tienen perfiles ΔG altamente informativos, con restricciones termodinámicas que los predictores a nivel de proteína no modelan.</p>
 
       <figure>
         <img src="../assets/roc_benchmark.png" alt="Curvas ROC para BRCA1, SCN1A y TP53 — EnergyFingerprint vs CADD, REVEL, AlphaMissense">
@@ -119,9 +119,9 @@
 
       <h2>Qué significa para el diagnóstico</h2>
 
-      <p>La comparativa deja planteada, sin probarla, la hipótesis de que EnergyFingerprint aporte una <strong>señal ortogonal</strong> — es decir, información independiente y complementaria — a los predictores existentes. El benchmark no incluye ningún experimento de aditividad: mide cada predictor por separado, no la combinación de EF con los demás. Decimos "ortogonal" porque la señal termodinámica del mRNA y las señales de conservación evolutiva que usan CADD, REVEL y AlphaMissense capturan aspectos distintos de la biología: son dimensiones perpendiculares, no redundantes. EnergyFingerprint no es un sustituto, sino un complemento que mide lo que los otros no ven. En ciertos contextos — canales iónicos de membrana, proteínas con restricciones de plegamiento cotraduccional — esa dimensión termodinámica domina.</p>
+      <p>La comparativa deja planteada, sin probarla, la hipótesis de que EnergyFingerprint aporte una <strong>señal ortogonal</strong> — es decir, información independiente y complementaria — a los predictores existentes. El benchmark no incluye ningún experimento de aditividad: mide cada predictor por separado, no la combinación de EF con los demás. Digo "ortogonal" porque la señal termodinámica del mRNA y las señales de conservación evolutiva que usan CADD, REVEL y AlphaMissense capturan aspectos distintos de la biología: son dimensiones perpendiculares, no redundantes. EnergyFingerprint no es un sustituto, sino un complemento que mide lo que los otros no ven. En ciertos contextos — canales iónicos de membrana, proteínas con restricciones de plegamiento cotraduccional — esa dimensión termodinámica domina.</p>
 
-      <p>Si la hipótesis se confirmara, el valor para un laboratorio de diagnóstico genético estaría en la <strong>combinación</strong>: añadir EF al panel de predictores existentes aportaría señal adicional precisamente en los genes donde los predictores actuales son más débiles. Comprobarlo exige un estudio de valor aditivo que todavía no hemos publicado.</p>
+      <p>Si la hipótesis se confirmara, el valor para un laboratorio de diagnóstico genético estaría en la <strong>combinación</strong>: añadir EF al panel de predictores existentes aportaría señal adicional precisamente en los genes donde los predictores actuales son más débiles. Comprobarlo exige un estudio de valor aditivo que todavía no he publicado.</p>
 
       <p>Y para la investigación, el resultado de SCN1A abre una puerta: si la física del mRNA explica mejor las variantes en canales iónicos, ¿qué otros genes de membrana se beneficiarían de un predictor termodinámico? El zero-shot cruzado SCN1A↔CFTR es el siguiente experimento.</p>
     </article>

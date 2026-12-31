@@ -41,13 +41,13 @@
     <article class="prose">
       <h2>The missing question</h2>
 
-      <p>When we introduced EnergyFingerprint in June, the obvious question was: <strong>how does it compare to established predictors?</strong> CADD, REVEL, and AlphaMissense are the industry standard — trained on hundreds of thousands of variants across tens of thousands of genes, with massive functional annotations. EnergyFingerprint is a per-gene model of ~228K parameters using only two signals: mRNA physics and protein evolution.</p>
+      <p>When I introduced EnergyFingerprint in June, the obvious question was: <strong>how does it compare to established predictors?</strong> CADD, REVEL, and AlphaMissense are the industry standard — trained on hundreds of thousands of variants across tens of thousands of genes, with massive functional annotations. EnergyFingerprint is a per-gene model of ~228K parameters using only two signals: mRNA physics and protein evolution.</p>
 
-      <p>Now we have the quantitative answer.</p>
+      <p>Now there is a quantitative answer.</p>
 
       <h2>Methods: a fair comparison</h2>
 
-      <p>The benchmark uses the <strong>"Likely"</strong> ClinVar subset (Likely pathogenic vs Likely benign) — variants with consistent clinical classification. For each variant, we obtained CADD, REVEL, and AlphaMissense scores via dbNSFP (myvariant.info, GRCh38). Coverage: CADD 99.9%, REVEL 99.1%, AlphaMissense 98.6%.</p>
+      <p>The benchmark uses the <strong>"Likely"</strong> ClinVar subset (Likely pathogenic vs Likely benign) — variants with consistent clinical classification. For each variant, I obtained CADD, REVEL, and AlphaMissense scores via dbNSFP (myvariant.info, GRCh38). Coverage: CADD 99.9%, REVEL 99.1%, AlphaMissense 98.6%.</p>
 
       <p>All comparisons use the <strong>complete-case</strong> subset — only variants where all four predictors have a score. Each comparison is paired on the same variants. The statistical test is <strong>DeLong's</strong> for correlated ROC curves, and pooled inference uses <strong>inverse-variance meta-analysis</strong> stratified by gene — not naive score concatenation, which would produce a Simpson's paradox.</p>
 
@@ -86,7 +86,7 @@
 
       <blockquote style="border-left:3px solid var(--color-accent);padding:6px 0 6px 24px;margin:32px 0;font-size:21px;line-height:1.4;font-family:var(--font-heading);color:var(--color-text);">On SCN1A, <strong style="color:var(--color-accent);">mRNA physics</strong> captures something that genomic annotations don't see. Ion channels have their own thermodynamic grammar: ΔG barriers that pause the ribosome for cotranslational folding coupled to the membrane insertion machinery.</blockquote>
 
-      <p>This is not a statistical accident. It is consistent with the <strong>transferability gradient</strong> we described in June: transmembrane proteins have highly informative ΔG profiles, with thermodynamic constraints that protein-level predictors don't model.</p>
+      <p>This is not a statistical accident. It is consistent with the <strong>transferability gradient</strong> I described in June: transmembrane proteins have highly informative ΔG profiles, with thermodynamic constraints that protein-level predictors don't model.</p>
 
       <figure>
         <img src="../assets/roc_benchmark.png" alt="ROC curves for BRCA1, SCN1A, and TP53 — EnergyFingerprint vs CADD, REVEL, AlphaMissense">
@@ -119,7 +119,7 @@
 
       <p>The benchmark leaves open, without proving, the hypothesis that EnergyFingerprint provides an <strong>orthogonal signal</strong> to existing predictors. It contains no additivity experiment: it measures each predictor separately, not EF combined with the others. If the hypothesis holds, EF is not a replacement but a complement. Thermodynamic information from the mRNA is a dimension that CADD, REVEL, and AlphaMissense do not model, and in certain contexts (membrane ion channels, proteins with cotranslational folding constraints) that dimension dominates.</p>
 
-      <p>Were the hypothesis confirmed, the value for a genetic diagnostics lab would lie in the <strong>ensemble</strong>: adding EF to the existing predictor panel would contribute additional signal precisely in the genes where current predictors are weakest. Testing that requires an additive-value study we have not published.</p>
+      <p>Were the hypothesis confirmed, the value for a genetic diagnostics lab would lie in the <strong>ensemble</strong>: adding EF to the existing predictor panel would contribute additional signal precisely in the genes where current predictors are weakest. Testing that requires an additive-value study I have not published.</p>
 
       <p>And for research, the SCN1A result opens a door: if mRNA physics better explains variants in ion channels, what other membrane genes would benefit from a thermodynamic predictor? The SCN1A↔CFTR cross-gene zero-shot is the next experiment.</p>
     </article>

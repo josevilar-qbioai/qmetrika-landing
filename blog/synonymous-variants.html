@@ -35,7 +35,7 @@
 
       <p>Una variante sinónima es una mutación en el ADN que <strong>no cambia</strong> el aminoácido codificado. El codón cambia, pero la proteína resultante es idéntica. Durante décadas, las variantes sinónimas se consideraron "silenciosas" — sin efecto funcional.</p>
 
-      <p>Sabemos que eso es falso. Variantes sinónimas causan fibrosis quística, cáncer, y decenas de enfermedades. Pero dos de los predictores más usados de la genómica — <strong>REVEL</strong> y <strong>AlphaMissense</strong> — son ciegos a ellas: operan a nivel de proteína, así que si la proteína no cambia, no tienen señal que medir. <strong>CADD sí puntúa variantes sinónimas</strong>, al integrar anotaciones a nivel de nucleótido, y <strong>SpliceAI</strong> las puntúa mejor que nuestra señal termodinámica cuando caen cerca de un borde de exón.</p>
+      <p>Pero eso es falso. Variantes sinónimas causan fibrosis quística, cáncer, y decenas de enfermedades. Pero dos de los predictores más usados de la genómica — <strong>REVEL</strong> y <strong>AlphaMissense</strong> — son ciegos a ellas: operan a nivel de proteína, así que si la proteína no cambia, no tienen señal que medir. <strong>CADD sí puntúa variantes sinónimas</strong>, al integrar anotaciones a nivel de nucleótido, y <strong>SpliceAI</strong> las puntúa mejor que mi señal termodinámica cuando caen cerca de un borde de exón.</p>
 
       <p>Aquí es donde las dos líneas de investigación de QMetrika convergen.</p>
 
@@ -104,7 +104,7 @@
 
       <p>Un AUC de 0,683 no compite con los mejores predictores de missense (que llegan a 0,99), ni con SpliceAI en las sinónimas cercanas a un borde de exón. Pero no tiene que hacerlo. La pregunta no es "¿es mejor que AlphaMissense?" sino <strong>"¿existe señal termodinámica en variantes sinónimas?"</strong> Y la respuesta es sí.</p>
 
-      <p>Esto apunta a un hueco donde los predictores a nivel de proteína no llegan: REVEL y AlphaMissense son ciegos a las variantes sinónimas. EnergyFingerprint opera a nivel de nucleótido, y su canal biofísico funciona para sinónimas sin modificación. El hueco no está vacío: CADD las puntúa, y SpliceAI lo hace mejor que nosotros cuando el mecanismo es de <em>splicing</em>.</p>
+      <p>Esto apunta a un hueco donde los predictores a nivel de proteína no llegan: REVEL y AlphaMissense son ciegos a las variantes sinónimas. EnergyFingerprint opera a nivel de nucleótido, y su canal biofísico funciona para sinónimas sin modificación. El hueco no está vacío: CADD las puntúa, y SpliceAI lo hace mejor cuando el mecanismo es de <em>splicing</em>.</p>
 
       <blockquote style="border-left:3px solid var(--color-accent);padding:6px 0 6px 24px;margin:32px 0;font-size:21px;line-height:1.4;font-family:var(--font-heading);color:var(--color-text);">EnergyFingerprint no compite con AlphaMissense en su terreno. Mira otro eje: la física del mRNA.</blockquote>
 

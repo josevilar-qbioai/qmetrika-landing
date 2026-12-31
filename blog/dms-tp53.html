@@ -28,7 +28,7 @@
     <div class="article-head">
       <div class="kicker kicker--accent">Enero 2027 · nota de lab</div>
       <h1 class="article-title">El segundo gen balanceado</h1>
-      <p class="article-lede">En diciembre prometimos repetir la prueba funcional en un gen bien balanceado, para tener un segundo punto fuerte. Ya está: TP53. Y el resultado es incluso mejor que el primero.</p>
+      <p class="article-lede">En diciembre prometí repetir la prueba funcional en un gen bien balanceado, para tener un segundo punto fuerte. Ya está: TP53. Y el resultado es incluso mejor que el primero.</p>
       <div class="meta-row">
         <span class="tag tag-accent mono">bio-ia</span>
         <span class="tag tag-accent mono">evidencia-clínica</span>
@@ -39,9 +39,9 @@
     <hr class="hr" style="margin:40px 0;">
 
     <article class="prose">
-      <p>Recordatorio rápido: el <strong>Deep Mutational Scanning</strong> mide en el laboratorio, una a una, cuánto afecta cada variante a la función de la proteína. Una regla física, independiente de cualquier etiqueta clínica. Si nuestra puntuación ordena las variantes igual que ese ensayo, es que capta biología de verdad.</p>
+      <p>Recordatorio rápido: el <strong>Deep Mutational Scanning</strong> mide en el laboratorio, una a una, cuánto afecta cada variante a la función de la proteína. Una regla física, independiente de cualquier etiqueta clínica. Si mi puntuación ordena las variantes igual que ese ensayo, es que capta biología de verdad.</p>
 
-      <p>En diciembre lo clavamos en BRCA1 (AUC 0.91) pero nos faltaba un segundo gen balanceado para descartar la casualidad. Lo corrimos en <strong>TP53</strong>, con el ensayo de Giacomelli y datos públicos de ProteinGym:</p>
+      <p>En diciembre lo clavé en BRCA1 (AUC 0.91) pero me faltaba un segundo gen balanceado para descartar la casualidad. Lo corrí en <strong>TP53</strong>, con el ensayo de Giacomelli y datos públicos de ProteinGym:</p>
 
       <p class="nota-correccion" style="border-left:2px solid var(--color-accent);padding-left:18px;color:var(--color-muted)">Corrección (31 dic 2026): esta nota se publicó con AUC 0.94 en TP53. Al regenerar los cuatro ensayos de forma coherente con ESMC-300M la cifra queda en 0.912, y la de BRCA1 en 0.914. Conviene no leer esos decimales como exactos: la CNN out-of-fold varía ±0.01–0.02 entre corridas en CPU, y TP53 ha dado 0.912, 0.939 y 0.942 en tres regeneraciones. Lo que se sostiene es que ambos genes rondan 0.91 y son indistinguibles entre sí. El argumento no cambia —dos genes balanceados, dos aciertos—, pero TP53 no supera a BRCA1.</p>
 
@@ -55,9 +55,9 @@
 
       <h2>Y el pero de diciembre, resuelto</h2>
 
-      <p>El mes pasado PTEN se nos quedó plano y lo achacamos al desbalance de su set: 107 variantes dañinas y solo 7 inocuas. No era una excusa cómoda — era el diagnóstico correcto. TP53, con su set equilibrado (40 dañinas / 106 inocuas), funciona de lleno; PTEN, con 7 inocuas, no puede aprender a ordenar por gravedad. Mismo método, resultado opuesto, y la única variable que cambia es el balance de los datos.</p>
+      <p>El mes pasado PTEN se me quedó plano y lo achaqué al desbalance de su set: 107 variantes dañinas y solo 7 inocuas. No era una excusa cómoda — era el diagnóstico correcto. TP53, con su set equilibrado (40 dañinas / 106 inocuas), funciona de lleno; PTEN, con 7 inocuas, no puede aprender a ordenar por gravedad. Mismo método, resultado opuesto, y la única variable que cambia es el balance de los datos.</p>
 
-      <p>Dicho de otro modo: la debilidad de PTEN nunca fue del modelo. Era de los datos. Y ahora tenemos dos genes que lo demuestran.</p>
+      <p>Dicho de otro modo: la debilidad de PTEN nunca fue del modelo. Era de los datos. Y ahora hay dos genes que lo demuestran.</p>
 
       <p class="mono" style="opacity:.75;font-size:.92em;">— Continúa la <a href="./dms-funcional.html">nota de diciembre</a> sobre evidencia clínica, junto al <a href="./benchmark-predictors.html">benchmark vs CADD/REVEL/AlphaMissense</a>.</p>
     </article>

@@ -35,7 +35,7 @@
 
       <p>A synonymous variant is a DNA mutation that <strong>does not change</strong> the encoded amino acid. The codon changes, but the resulting protein is identical. For decades, synonymous variants were considered "silent" — with no functional effect.</p>
 
-      <p>We know that is false. Synonymous variants cause cystic fibrosis, cancer, and dozens of diseases. But two of the most widely used genomics predictors — <strong>REVEL</strong> and <strong>AlphaMissense</strong> — are blind to them: they operate at the protein level, so if the protein doesn't change they have no signal to measure. <strong>CADD does score synonymous variants</strong>, since it integrates nucleotide-level annotations, and <strong>SpliceAI</strong> scores them better than our thermodynamic signal when they fall near an exon border.</p>
+      <p>But that is false. Synonymous variants cause cystic fibrosis, cancer, and dozens of diseases. But two of the most widely used genomics predictors — <strong>REVEL</strong> and <strong>AlphaMissense</strong> — are blind to them: they operate at the protein level, so if the protein doesn't change they have no signal to measure. <strong>CADD does score synonymous variants</strong>, since it integrates nucleotide-level annotations, and <strong>SpliceAI</strong> scores them better than my thermodynamic signal when they fall near an exon border.</p>
 
       <p>This is where QMetrika's two research lines converge.</p>
 
@@ -104,7 +104,7 @@
 
       <p>An AUC of 0.683 does not compete with the best missense predictors (which reach 0.99), nor with SpliceAI on synonymous variants close to an exon border. But it doesn't have to. The question is not "Is it better than AlphaMissense?" but <strong>"Does a thermodynamic signal exist in synonymous variants?"</strong> And the answer is yes.</p>
 
-      <p>This points to a gap that protein-level predictors cannot reach: REVEL and AlphaMissense are blind to synonymous variants. EnergyFingerprint operates at the nucleotide level, and its biophysical channel works for synonymous variants without modification. The gap is not empty: CADD scores them, and SpliceAI does it better than we do when the mechanism is splicing.</p>
+      <p>This points to a gap that protein-level predictors cannot reach: REVEL and AlphaMissense are blind to synonymous variants. EnergyFingerprint operates at the nucleotide level, and its biophysical channel works for synonymous variants without modification. The gap is not empty: CADD scores them, and SpliceAI does it better when the mechanism is splicing.</p>
 
       <blockquote style="border-left:3px solid var(--color-accent);padding:6px 0 6px 24px;margin:32px 0;font-size:21px;line-height:1.4;font-family:var(--font-heading);color:var(--color-text);">EnergyFingerprint is not competing with AlphaMissense on its turf. It looks at a different axis: the physics of the mRNA.</blockquote>
 
