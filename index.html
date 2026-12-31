@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QMetrika Labs — Biocomputación · IA · Conocimiento Q</title>
-<meta name="description" content="QMetrika Labs — Bio-IA termodinámica. Línea principal: optimización de mRNA terapéutico desde el eje de apilamiento ΔG que LinearDesign y el MFE no usan. Además, herramientas abiertas de análisis de variantes. Ejecución en local.">
+<meta name="description" content="QMetrika Labs — Bio-IA termodinámica. Línea principal: diseño de mRNA terapéutico sobre el eje de apilamiento ΔG, con un orden de magnitud menos de CpG que las vacunas actuales. Además, herramientas abiertas de análisis de variantes. Ejecución en local.">
 <meta name="theme-color" content="#1B1B18">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +20,7 @@
     <a class="l" href="#investigacion">[ investigación ]</a>
     <a class="l" href="#papers">[ preprints ]</a>
     <a class="l" href="#tools">[ herramientas ]</a>
+    <a class="l" href="vision.html">[ visión ]</a>
     <a class="l" href="blog/">[ blog ]</a>
     <a class="l lang" href="en.html">es<span>/</span>en</a>
   </div>
@@ -44,7 +45,7 @@
         <span class="code"><b>L2</b>línea principal</span>
         <div>
           <h2 class="title">Optimización de mRNA terapéutico</h2>
-          <p class="desc">Diseño de secuencias desde el eje de apilamiento (ΔG), que LinearDesign y el MFE no capturan. Como prueba de concepto computacional, sin validación experimental, el optimizador dual (ΔG + MFE) obtiene valores de ΔG y MFE más favorables que los de BNT162b2 y mRNA-1273; el 78 % de la varianza del eje de apilamiento no es ni composición local ni estructura secundaria. Código no público; abierto a colaboración y licencia.</p>
+          <p class="desc">Diseño de secuencias sobre el eje de apilamiento (ΔG), que el MFE no captura. Prueba de concepto computacional, sin validación experimental: el diseño tri-objetivo (ΔG + MFE + CpG) baja el CpG a 6,0 por kb —7,8 veces menos que el mejor punto de LinearDesign y 8,9 veces menos que BNT162b2— manteniendo estabilidad local y uso de codones comparables; bajar el CpG un 64 % cuesta 0,055 kcal/mol de ΔG. En estabilidad global de plegado LinearDesign gana con claridad: son frentes de Pareto distintos, no un reemplazo. Código no público; abierto a colaboración y licencia.</p>
         </div>
         <span class="side"><a href="https://doi.org/10.5281/zenodo.20228979">P-L2 →</a></span>
       </li>
@@ -52,7 +53,7 @@
         <span class="code"><b>L1</b>variantes</span>
         <div>
           <h2 class="title">Clasificación de variantes</h2>
-          <p class="desc">Perfiles termodinámicos de apilamiento para variantes missense y sinónimas. En sinónimas, la señal se reduce a 2 observables físicos interpretables (ΔΔG con signo + sesgo G&gt;A).</p>
+          <p class="desc">Perfiles termodinámicos de apilamiento para variantes missense y sinónimas. En sinónimas, la señal se reduce a 2 observables físicos interpretables (ΔΔG con signo + sesgo G&gt;A). Resultados posteriores al preprint, sin publicar: con el transcrito corregido y ESMC-300M, SCN1A da 0,973 y MECP2 0,968 intra-gen; sobre un panel de 42 genes, 0,876 en zero-shot.</p>
         </div>
         <span class="side"><a href="https://doi.org/10.5281/zenodo.19831154">P-L1 →</a><a href="https://doi.org/10.5281/zenodo.20275792">P1 →</a></span>
       </li>
@@ -78,7 +79,7 @@
         <span class="code"><b>P-L2</b>preprint</span>
         <div>
           <h3 class="title">mRNA Stacking Optimization: Codon design guided by nearest-neighbor thermodynamics</h3>
-          <p class="desc">El ΔG de apilamiento como dimensión propia frente al MFE. Optimizador dual: prueba de concepto computacional en ΔG y MFE, sin validación experimental.</p>
+          <p class="desc">El ΔG de apilamiento como dimensión propia frente al MFE: el 78 % de su varianza no es ni composición local ni estructura secundaria. Optimizador dual: prueba de concepto computacional en ΔG y MFE, sin validación experimental. Salvedad posterior al preprint: la estabilidad se midió en ventanas de 120 nt, una escala local; a escala de secuencia completa LinearDesign es más estable.</p>
         </div>
         <span class="side"><a href="https://doi.org/10.5281/zenodo.20228979">10.5281/zenodo.20228979</a></span>
       </li>
@@ -86,7 +87,7 @@
         <span class="code"><b>P-L1</b>preprint</span>
         <div>
           <h3 class="title">EnergyFingerprint: Thermodynamic stacking profiles for missense variant classification</h3>
-          <p class="desc">CNN 1D multicanal. 8 genes en el preprint, AUC intra-gen 0,72–0,99<sup>†</sup>; panel de 42 genes, resultados no publicados. Gradiente de transferibilidad zero-shot.</p>
+          <p class="desc">CNN 1D multicanal. 8 genes en el preprint, AUC intra-gen 0,72–0,99<sup>†</sup>; panel de 42 genes, resultados no publicados. Gradiente de transferibilidad zero-shot. Dos de esas cifras están corregidas desde diciembre: SCN1A y MECP2 se calcularon sobre el transcrito equivocado.</p>
         </div>
         <span class="side"><a href="https://doi.org/10.5281/zenodo.19831154">10.5281/zenodo.19831154</a></span>
       </li>
@@ -94,9 +95,17 @@
         <span class="code"><b>TECH-2</b>informe técnico</span>
         <div>
           <h3 class="title">Benchmark: EnergyFingerprint vs CADD, REVEL, AlphaMissense</h3>
-          <p class="desc">Comparativa en 7 genes. En conjunto, EF queda por debajo de CADD (ΔAUC −0,024, p = 0,048), REVEL (−0,028) y AlphaMissense (−0,040)<sup>†</sup>; en SCN1A supera a CADD (0,913 frente a 0,832, 5 folds). Que EF aporte valor añadido a estos predictores es una hipótesis por probar.</p>
+          <p class="desc">Comparativa en 7 genes. En conjunto, EF queda por debajo de CADD (ΔAUC −0,024, p = 0,048), REVEL (−0,028) y AlphaMissense (−0,040)<sup>†</sup>; en SCN1A supera a CADD (0,913 frente a 0,832, 5 folds). Ese 0,913 se calculó sobre un CDS obsoleto; con el transcrito correcto el intra-gen sube a 0,973, pero el benchmark no se ha vuelto a ejecutar con él. Que EF aporte valor añadido a estos predictores es una hipótesis por probar.</p>
         </div>
         <span class="side"><a href="https://doi.org/10.5281/zenodo.21309529">10.5281/zenodo.21309529</a></span>
+      </li>
+      <li class="q-row">
+        <span class="code"><b>NOTA</b>sin publicar</span>
+        <div>
+          <h3 class="title">Validación contra función medida en laboratorio (DMS, ProteinGym)</h3>
+          <p class="desc">La CNN completa ordena las variantes como el ensayo funcional en los dos genes balanceados: AUC ≈ 0,91 tanto en BRCA1 como en TP53, indistinguibles entre sí (la CNN out-of-fold varía ±0,01–0,02 entre corridas). El eje evolutivo correlaciona en los tres genes (ρ de 0,47 a 0,65). En PTEN no ordena, y la causa es el set: 7 variantes inocuas frente a 107 dañinas.</p>
+        </div>
+        <span class="side"><a href="blog/dms-tp53.html">nota de lab →</a></span>
       </li>
       <li class="q-row">
         <span class="code"><b>P1</b>preprint</span>
@@ -141,7 +150,7 @@
 <footer class="q-footer" id="contacto">
   <div class="shell">
     <div class="line"><span class="who">QMetrika Labs</span><span>orcid <a href="https://orcid.org/0009-0008-1057-4223">0009-0008-1057-4223</a></span><span>github <a href="https://github.com/josevilar-qbioai">@josevilar-qbioai</a></span><span>info[at]qmetrika.xyz</span></div>
-    <div class="line"><span>qmetrika_labs · 2026</span><a href="blog/">blog</a><a href="qmetrika_video_es.html">vídeo (ES)</a><a href="qmetrika_video_en.html">video (EN)</a></div>
+    <div class="line"><span>qmetrika_labs · 2026–2027</span><a href="blog/">blog</a><a href="qmetrika_video_es.html">vídeo (ES)</a><a href="qmetrika_video_en.html">video (EN)</a></div>
   </div>
 </footer>
 

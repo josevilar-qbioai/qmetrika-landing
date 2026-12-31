@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision and contribution — QMetrika Labs</title>
+<meta name="description" content="What QMetrika Labs' research contributes: a thesis on where biological information lives, an interpretable physical observable, the map of what physics cannot do, and glass-box tools against the language-model monoculture.">
+<meta name="theme-color" content="#1B1B18">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="qmetrika.css">
+<style>
+  .prose { max-width: 68ch; }
+  .prose p { font-size: 15.5px; line-height: 1.8; color: var(--ink); margin: 0 0 1.1em; }
+  .prose p.muted { color: var(--muted); }
+  .claim { border-left: 2px solid var(--accent); padding: 2px 0 2px 18px; margin: 1.4em 0; }
+  .claim b { color: var(--ink); }
+  .limit { background: var(--panel); border: var(--hairline) solid var(--rule); padding: 20px 22px; margin-top: var(--space-3); }
+  .limit .q-kick { margin-bottom: var(--space-1); }
+</style>
+</head>
+<body>
+
+<header class="q-nav">
+  <div class="shell">
+    <a class="q-brand" href="en.html"><svg viewBox="6 6 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="28" cy="28" r="18" stroke="#E9E7E0" stroke-width="4.5"/><circle cx="41" cy="41" r="9.6" fill="#1B1B18"/><circle cx="41" cy="41" r="7.4" fill="#E9E7E0"/><circle cx="41" cy="41" r="5.4" fill="#A6542E"/></svg>QMetrika Labs</a>
+    <a class="l" href="en.html#research">[ research ]</a>
+    <a class="l" href="en.html#papers">[ preprints ]</a>
+    <a class="l" href="en.html#tools">[ tools ]</a>
+    <a class="l" href="blog/en.html">[ blog ]</a>
+    <a class="l lang" href="vision.html">es<span>/</span>en</a>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="intro">
+    <div class="q-kick">// vision and contribution</div>
+    <h1 class="display">Where biological<br>information lives</h1>
+    <p class="lede">Genetic information is not just a code of letters. The message has two coupled layers: one semantic and discrete —the protein— and one physical and continuous —the energetic texture of the RNA—. QMetrika studies that second layer: measuring it, understanding it, and respecting it when designing.</p>
+  </section>
+
+  <!-- philosophical -->
+  <section class="q-section">
+    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 01</span>philosophical contribution</div></div>
+    <div class="prose">
+      <p>The classical view of molecular biology is digital: a sequence of letters encodes a protein. Our work argues for something subtler — that the message also lives in a <b>continuous physical substrate</b>, the stacking energy of the RNA (Φ), coupled to meaning (S) in a single object: Λ = S ⊗ Φ.</p>
+      <p>The finding that coding sequences converge on a <b>characteristic energetic texture</b> adds weight to it: that physical layer is not free. Natural selection reaches the energetic texture; it does not stop at the amino acids. Life sculpts the physical substrate of the message, not only its sense.</p>
+      <div class="claim">There is a second thread, epistemological, which to us is the most valuable: <b>knowledge is what survives the controls, not what confirms the hopes.</b> Several of our prettiest hypotheses died or were withdrawn under rigorous control. That discipline —interpretable, auditable and falsifiable models— is philosophy of science applied to biology and to AI.</div>
+      <p class="muted">In an age of black boxes that get things right without explaining, holding that a model should be able to justify itself is a position with consequences.</p>
+    </div>
+  </section>
+
+  <!-- scientific -->
+  <section class="q-section">
+    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 02</span>scientific contribution</div></div>
+    <div class="prose">
+      <p><b>An interpretable physical observable.</b> The signed stacking energy profile (σ) discriminates the pathogenicity of synonymous variants and reduces to <b>two variables that match a dedicated neural network</b>. The black box is not needed: two physical quantities suffice. Parsimony.</p>
+      <p><b>A new fact about the genome.</b> Human coding sequences occupy a characteristic periodic energetic texture —mostly composition, with a real if modest codon-arrangement residue confirmed at genome scale—. A new descriptive fact about how the message is organised.</p>
+      <p><b>An honest map of limits.</b> Knowing what physics <i>cannot</i> do is as much science as knowing what it can: our thermodynamic axis is blind to protein-level pathogenicity —language models rule there— and to splicing —SpliceAI rules there— but it carries a real orthogonal signal in the silent regime.</p>
+      <p class="muted">And a reusable methodological standard: composition and length controls, stratification by annotation quality, gene-grouped validation, paired tests, nested regression. Rigour as a template, not as ornament.</p>
+    </div>
+  </section>
+
+  <!-- the boundary -->
+  <section class="q-section">
+    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 03</span>the boundary between learning and deriving</div></div>
+    <div class="prose">
+      <p>Λ = S ⊗ Φ is not just notation. It describes a <b>neurosymbolic architecture whose boundary —what must be learned against what can be derived— coincides with a boundary of the molecule itself</b>. S is the code evolution memorised over a billion years: reading it takes the memory of millions of examples, that is, a neural network. Φ is the energy field thermodynamics derives from a formula: reading it takes a law, and it fits in a small program.</p>
+      <p>And it checks out, which is what makes it interesting: a single interpretable policy, applied to variants of both kinds, <b>routes itself</b> — in missense it leans almost entirely on the neural axis and leaves physics aside; in synonymous variants, where the protein model is blind, the weight falls on Φ. Each half shines exactly where physics predicts it should.</p>
+      <div class="claim">A note from internal work, still unpublished: an agent that composes rules over physical primitives, scored with gene-grouped validation, <b>arrives again at σ plus the G&gt;A bias with nobody telling it the answer</b> — the same pair of numbers that took us months to find by hand. And the raw argmax was fooled by noise: it took a tie-break on parsimony. The guardrail is not cosmetic; it is what separates discovering physics from chasing noise.</div>
+      <p class="muted">None of this promises a higher AUC —the symbolic side already saturates at two variables—. It promises something else: that the decision fits in a few weights a person can read.</p>
+    </div>
+  </section>
+
+  <!-- technological -->
+  <section class="q-section">
+    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 04</span>technological contribution</div></div>
+    <div class="prose">
+      <p><b>Open, interpretable tools.</b> Physical prediction that runs on any machine, with no GPU and no black box: <code>pip install ef-synonymous</code>, <code>pip install energorna</code>, plus glass-box web tools. The public spearhead.</p>
+      <p><b>Therapeutic RNA design.</b> Our optimizer works on the stacking axis that other methods don't use, and its measured advantage is CpG: an order of magnitude less than current vaccines, at almost no cost in stability. On global folding stability it does not beat LinearDesign; it is a distinct Pareto front, not a replacement.</p>
+      <p><b>A designer with quality control.</b> A guardrail over the designed sequence (splicing + energy) would turn it from "maximise stability" into "maximise without introducing splice sites or damage motifs". It is at the design stage, not built.</p>
+      <div class="claim"><b>A trust advantage.</b> An auditable two-variable model is far easier to validate and explain to a regulator than a black box. Glass physics against the language-model monoculture: interpretable, independent and honest about its limits.</div>
+    </div>
+  </section>
+
+  <!-- negatives -->
+  <section class="q-section">
+    <div class="q-section-head"><div class="q-kick"><span class="sec">§ 05</span>the pretty ideas we killed</div><span class="meta">the part that rarely gets published</span></div>
+    <div class="prose">
+      <p class="muted">A research programme is measured by how many of its own ideas it has killed with data. These are ours, and each one saved us from chasing a ghost.</p>
+      <p><b>Secondary structure carries no pathogenicity signal.</b> We tested base-pairing probability thoroughly. Null, in both missense and synonymous variants. What matters is <i>stacking</i>, not <i>pairing</i>: two different dimensions, and only one works.</p>
+      <p><b>The sophisticated graph does not beat the CNN.</b> And once the signal reduces to two numbers, it isn't justified either. Complex did not beat simple.</p>
+      <p><b>The non-protein "gap" collapsed under the controls.</b> The hypothesis was that thermodynamics would contribute where the protein model is blind. But once distance to the splice site was controlled for and validation was grouped by gene, the thermodynamic axis adds almost nothing in that regime: pathogenicity was explained by position, not by physics.</p>
+      <p><b>There is no golden periodicity.</b> Fibonacci lags of the energy profile behave like any other lag against a synonymous-shuffle null. Something useful came out of it: the order of codons barely restructures the profile's autocorrelation —composition dominates— consistent with the signal being local.</p>
+      <p><b>The mutational spectrum was ascertainment, not mechanism</b>, and σ is not a trait conserved by selection across species: the apparent signal was the chemical bias of that same spectrum.</p>
+      <p class="muted">The pattern emerging from all these "no"s is itself a result: the signal is local and it is stacking. Every time we tried something more sophisticated, nature sent us back to the local and the simple.</p>
+    </div>
+  </section>
+
+  <!-- honest limit -->
+  <section class="q-section">
+    <div class="limit">
+      <div class="q-kick">// the limit, unvarnished</div>
+      <p class="desc" style="max-width:70ch">Many effects are modest. The patented core is RNA optimization; the rest is open science. Φ today is <i>equilibrium</i> stacking: a photograph, not a film, and the cell is not at equilibrium. And much of this work is basic science that <i>connects</i> to the product rather than selling it directly. But it is that base which gives everything else credibility and a story —and it is rare: few projects bring physics, interpretable AI and a discipline of honesty together in one place.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="q-footer">
+  <div class="shell">
+    <div class="line"><span class="who">QMetrika Labs</span><span>orcid <a href="https://orcid.org/0009-0008-1057-4223">0009-0008-1057-4223</a></span><span>github <a href="https://github.com/josevilar-qbioai">@josevilar-qbioai</a></span><span>info[at]qmetrika.xyz</span></div>
+    <div class="line"><span>qmetrika_labs · 2026–2027</span><a href="en.html">home</a><a href="blog/en.html">blog</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

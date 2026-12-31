@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nota de lab: el segundo gen balanceado — QMetrika Labs Blog</title>
-<meta name="description" content="Repetimos la prueba funcional (Deep Mutational Scanning) en un segundo gen bien balanceado, TP53. AUC 0.94 contra la función medida en laboratorio. BRCA1 no era casualidad.">
+<meta name="description" content="Repetimos la prueba funcional (Deep Mutational Scanning) en un segundo gen bien balanceado, TP53. AUC 0.91 contra la función medida en laboratorio, a la par con BRCA1. BRCA1 no era casualidad.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../qmetrika.css">
 <link rel="stylesheet" href="../blog.css">
@@ -43,13 +43,15 @@
 
       <p>En diciembre lo clavamos en BRCA1 (AUC 0.91) pero nos faltaba un segundo gen balanceado para descartar la casualidad. Lo corrimos en <strong>TP53</strong>, con el ensayo de Giacomelli y datos públicos de ProteinGym:</p>
 
+      <p class="nota-correccion" style="border-left:2px solid var(--color-accent);padding-left:18px;color:var(--color-muted)">Corrección (31 dic 2026): esta nota se publicó con AUC 0.94 en TP53. Al regenerar los cuatro ensayos de forma coherente con ESMC-300M la cifra queda en 0.912, y la de BRCA1 en 0.914. Conviene no leer esos decimales como exactos: la CNN out-of-fold varía ±0.01–0.02 entre corridas en CPU, y TP53 ha dado 0.912, 0.939 y 0.942 en tres regeneraciones. Lo que se sostiene es que ambos genes rondan 0.91 y son indistinguibles entre sí. El argumento no cambia —dos genes balanceados, dos aciertos—, pero TP53 no supera a BRCA1.</p>
+
       <div class="statcards-2">
-        <div class="statcard statcard--accent"><div class="v t-accent">0.94</div><div class="l l-accent">modelo completo · TP53 (AUC)</div></div>
+        <div class="statcard statcard--accent"><div class="v t-accent">≈0.91</div><div class="l l-accent">modelo completo · TP53 (AUC)</div></div>
         <div class="statcard statcard--muted"><div class="v t-muted">+0.64</div><div class="l l-muted">señal evolutiva vs función · TP53</div></div>
         <div class="statcard statcard--muted"><div class="v t-muted">2 de 2</div><div class="l l-muted">genes balanceados que validan</div></div>
       </div>
 
-      <p>El modelo completo distingue variantes dañinas de inocuas —según el ensayo funcional— con AUC <strong>0.94</strong> en TP53, por encima incluso del 0.91 de BRCA1. Dos genes bien balanceados, dos aciertos. <strong>BRCA1 no era casualidad:</strong> cuando los datos de entrenamiento están equilibrados, la puntuación sigue a la función medida, no a la etiqueta de la que aprendió.</p>
+      <p>El modelo completo distingue variantes dañinas de inocuas —según el ensayo funcional— con AUC <strong>≈0.91</strong> en TP53, a la par con BRCA1. Dos genes bien balanceados, dos aciertos. <strong>BRCA1 no era casualidad:</strong> cuando los datos de entrenamiento están equilibrados, la puntuación sigue a la función medida, no a la etiqueta de la que aprendió.</p>
 
       <h2>Y el pero de diciembre, resuelto</h2>
 

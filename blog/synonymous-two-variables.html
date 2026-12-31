@@ -36,7 +36,7 @@
     <article class="prose">
       <h2>La pregunta que dejó abierta el Paper 1</h2>
 
-      <p>El primer trabajo demostró que una CNN clasifica variantes sinónimas usando solo la termodinámica del mRNA (AUC 0,683 ± 0,018 con parámetros Turner), sin señal evolutiva. Buen resultado — pero dejó una pregunta incómoda: <strong>¿qué aprende exactamente esa red?</strong> Una caja negra que acierta no explica nada, y en un contexto clínico eso es un problema.</p>
+      <p>El primer trabajo demostró que una CNN clasifica variantes sinónimas usando solo la termodinámica del mRNA (AUC 0,683 ± 0,018 con parámetros SantaLucia, los del preprint; 0,709 ± 0,033 al reentrenarla con Turner), sin señal evolutiva. Buen resultado — pero dejó una pregunta incómoda: <strong>¿qué aprende exactamente esa red?</strong> Una caja negra que acierta no explica nada, y en un contexto clínico eso es un problema.</p>
 
       <p>La respuesta resultó ser más simple —y más útil— de lo esperado: la red no aprende una gramática oculta insondable. Aprende a agregar <em>dos números físicos</em>.</p>
 
@@ -52,7 +52,7 @@
       <div class="statcards-3">
         <div class="statcard statcard--accent"><div class="v t-accent">0.671</div><div class="l l-accent">AUC pooled (2 features)</div></div>
         <div class="statcard statcard--accent"><div class="v t-accent">0.680</div><div class="l l-accent">AUC leave-genes-out</div></div>
-        <div class="statcard statcard--muted"><div class="v t-muted">0,683</div><div class="l l-muted">CNN dedicada (Turner, ± 0,018)</div></div>
+        <div class="statcard statcard--muted"><div class="v t-muted">0,709</div><div class="l l-muted">CNN dedicada (Turner, ± 0,033)</div></div>
       </div>
 
       <p class="note">Nota sobre los AUC: se calculan sobre ClinVar, donde el valor puede reflejar la identidad del gen o la posición de la variante más que el efecto de la propia variante.</p>
